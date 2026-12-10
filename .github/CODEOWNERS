@@ -1,0 +1,6 @@
+# كل الملفات يملكها صاحب المستودع. فعّل Branch protection → "Require review from Code Owners".
+# Owner: ElsaydMousa. No change to the code is merged without the owner approval.
+*                    @ElsaydMousa
+/.github/            @ElsaydMousa
+/backend/            @ElsaydMousa
+/android-app/        @ElsaydMousa
