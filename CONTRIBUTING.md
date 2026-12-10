@@ -1,6 +1,6 @@
 # المساهمة في المشروع | Contributing
 
-لا يُدمَج أي تعديل في الكود إلا بعد موافقة صاحب المستودع (`@ElsaydMousa`).
+لا يُدمَج أي تعديل في الكود إلا بعد موافقة صاحب المستودع (`@ElsayedMousa`).
 No change to the code is merged without the owner's approval.
 
 1. اعمل فرعًا جديدًا (Branch) ولا تعدّل `main` مباشرة. / Create a branch; never edit `main` directly.
