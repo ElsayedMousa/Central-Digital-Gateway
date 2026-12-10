@@ -1,5 +1,5 @@
 # كل الملفات يملكها صاحب المستودع. فعّل Branch protection → "Require review from Code Owners".
-# Owner: ElsaydMousa. No change to the code is merged without the owner approval.
+# Owner: ElsayedMousa. No change to the code is merged without the owner approval.
 *                    @ElsayedMousa
 /.github/            @ElsayedMousa
 /backend/            @ElsayedMousa
