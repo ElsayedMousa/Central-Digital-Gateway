@@ -12,7 +12,7 @@
 ## إعدادات GitHub المطلوبة من صاحب المستودع (لمنع أي تعديل غيرك)
 1. **Settings → Branches → Add rule** على `main`: Require a pull request · Require review from Code Owners · Require status checks (Android build + Backend tests) · Require signed commits · Include administrators · Block force pushes · Restrict deletions.
 2. **Settings → Collaborators**: لا تُضِف أحدًا بصلاحية Write. الدكتور يكفيه Read (أو الرابط العام).
-3. ملف `.github/CODEOWNERS` مضبوط على صاحب المستودع `@ElsaydMousa` — تأكد أن هذا هو اسم المستخدم الفعلي على GitHub (الظاهر في رابط ملفك الشخصي)، وإلا عدّله. فعّل **2FA** على حسابك.
+3. ملف `.github/CODEOWNERS` مضبوط على صاحب المستودع `@ElsayedMousa` — تأكد أن هذا هو اسم المستخدم الفعلي على GitHub (الظاهر في رابط ملفك الشخصي)، وإلا عدّله. فعّل **2FA** على حسابك.
 4. **Settings → Code security**: فعّل Dependabot alerts و Secret scanning و Push protection.
 5. مفتاح التوقيع (`.jks`) وكلمات المرور: **GitHub Secrets** فقط (`RELEASE_KEYSTORE` وغيرها) — لا تُرفع للمستودع أبدًا.
 
