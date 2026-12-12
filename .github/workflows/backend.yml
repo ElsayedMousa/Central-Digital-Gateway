@@ -1,0 +1,33 @@
+name: Backend tests
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_DB: gateway_test, POSTGRES_USER: gateway, POSTGRES_PASSWORD: ci-only-password }
+        ports: [ "5432:5432" ]
+        options: >-
+          --health-cmd "pg_isready -U gateway -d gateway_test" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10" }
+      - name: Integration tests (real server + file store + fake JDBC)
+        run: gradle integrationTest --no-daemon
+      - name: Integration tests against REAL PostgreSQL
+        env:
+          TEST_DB_URL: jdbc:postgresql://localhost:5432/gateway_test
+          TEST_DB_USER: gateway
+          TEST_DB_PASSWORD: ci-only-password
+        run: gradle integrationTest --no-daemon --rerun-tasks
+      - name: Integration tests against REAL SQLite
+        env: { TEST_DB_URL: "jdbc:sqlite:/tmp/gateway-ci.db" }
+        run: gradle integrationTest --no-daemon --rerun-tasks
+      - name: Fat jar builds (JDBC drivers bundled)
+        run: gradle fatJar --no-daemon

@@ -1,0 +1,18 @@
+# build outputs
+build/
+.gradle/
+*.apk
+*.aab
+local.properties
+.idea/
+*.iml
+# secrets — NEVER commit
+*.jks
+*.keystore
+*.p12
+.env
+*.env
+!.env.example
+# runtime data of the backend
+data/
+*.log

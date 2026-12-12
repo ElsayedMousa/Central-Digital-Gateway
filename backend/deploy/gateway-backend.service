@@ -1,0 +1,24 @@
+# /etc/systemd/system/gateway-backend.service
+[Unit]
+Description=Central Digital Gateway backend
+After=network.target
+
+[Service]
+User=gateway
+Group=gateway
+WorkingDirectory=/opt/gateway
+EnvironmentFile=/etc/gateway/backend.env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=70 -jar /opt/gateway/gateway-backend.jar
+Restart=on-failure
+RestartSec=5
+# hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/gateway
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

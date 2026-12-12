@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTPS فقط. لا يُسمح بـ HTTP ولا بشهادات المستخدم. لتثبيت شهادة سيرفر المعهد (Certificate Pinning) فعّل الكتلة أدناه
+     بعد وضع اسم النطاق وبصمة المفتاح العام (مع بصمة احتياطية)، ثم أعد البناء. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false"><trust-anchors><certificates src="system"/></trust-anchors></base-config>
+    <!--
+    <domain-config>
+        <domain includeSubdomains="true">gateway.institute.edu.eg</domain>
+        <pin-set expiration="2028-01-01">
+            <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+            <pin digest="SHA-256">BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=</pin>
+        </pin-set>
+    </domain-config>
+    -->
+</network-security-config>
