@@ -42,13 +42,9 @@ Android app (Kotlin + Jetpack Compose) with a complete Kotlin/JVM REST backend �
 * أمان: انظر [`SECURITY.md`](SECURITY.md) و [`docs/SECURITY-BACKEND.md`](docs/SECURITY-BACKEND.md).
 
 ## هيكل المشروع / Structure
-```
-android-app/   تطبيق Kotlin + Jetpack Compose  (Models, Api, Repo, Screens, MainActivity, Platform, Integrity, Tr)
-backend/       سيرفر REST بـ Kotlin/JVM + طبقة قاعدة بيانات (ملف أو PostgreSQL/MariaDB/SQLite عبر JDBC) + 275 اختبار تكاملي
-docs/          API.md · SECURITY-BACKEND.md · ARCHITECTURE.md · DEPLOYMENT.md · ui/ (نظرة عامة على الشاشات PNG/PDF) · preview/ (معاينة HTML)
-credentials/   حسابات التجربة للأدوار الأربعة (البريد وكلمة المرور)
-.github/       CI (بناء الأندرويد + اختبارات السيرفر) و CODEOWNERS و قالب Pull Request
-```
+
+![Central Digital Gateway App Structure](https://github.com/ElsayedMousa/Central-Digital-Gateway/blob/main/app-structure%20.jpeg?raw=true)
+
 
 ## حسابات التجربة / Demo accounts  → [`credentials/ACCOUNTS.md`](credentials/ACCOUNTS.md)
 | الدور | البريد | كلمة المرور |
